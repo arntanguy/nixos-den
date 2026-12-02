@@ -15,6 +15,12 @@
       }:
       {
 
+        # this gets overwritten wrongly as "microvm-nix", thus removing wheel by this module
+        nix.settings.allowed-users = [
+          "@wheel"
+          "microvm-nix"
+        ];
+
         # Define secrets
         sops = lib.mkIf (host.enableSecrets or false) {
           # User-level secrets managed entirely within Home Manager
