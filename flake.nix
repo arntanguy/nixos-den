@@ -19,6 +19,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     import-tree.url = "github:denful/import-tree";
+    microvm-github-runners = {
+      url = "github:OSSystems/microvm-github-runners";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     nvim-wrapper = {
       url = "github:arntanguy/nvim-wrapper";
