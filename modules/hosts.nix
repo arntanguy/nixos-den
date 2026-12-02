@@ -73,6 +73,19 @@
     enableSecrets = false;
   };
 
+  den.hosts.x86_64-linux.arntanguy-kai = {
+    description = "OVH Server for arntanguy.fr on ns31377720.ip-51-77-152.eu";
+    users.arnaud-server = { };
+    ethernetInterface = "eno1";
+
+    # XXX: must be set to false for nixos-anywhere
+    # then copy the user's age keys to ~/.config/sops/age/keys.txt
+    # then put to true
+    # then run nixos-rebuild switch
+    # enableSecrets = true;
+    enableSecrets = false;
+  };
+
   # define an standalone home-manager for tux
   # den.homes.x86_64-linux.tux = { };
 
