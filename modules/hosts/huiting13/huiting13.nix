@@ -8,6 +8,8 @@
       # LIRMM
       den.aspects.lirmm.common
       den.aspects.lirmm.teams.idh
+      # Try the microvm for github actions
+      den.aspects.devops.microvm-github-runners.arntanguy-sandbox
     ];
 
     # host NixOS configuration
