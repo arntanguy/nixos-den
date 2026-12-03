@@ -46,10 +46,10 @@
             privateKeyFile =
               config.sops.secrets."data/microvm-github-runners/arntanguy-sandbox/githubapp-privateKeyFile".path;
           };
-          network.externalInterface = "${host.ethernetInterface}";
+          network.externalInterface = "wlp2s0"; # "${host.ethernetInterface}";
 
-          diskReservePercent = 10;
-          memReservePercent = 60;
+          # diskReservePercent = 10;
+          # memReservePercent = 60;
 
           # Anything jobs need on top of the base image.
           guestModules = [
@@ -58,6 +58,7 @@
                 gcc
                 gnumake
                 jq
+                nix # needed by cachix action
               ];
             })
           ];

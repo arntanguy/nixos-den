@@ -20,7 +20,7 @@
     };
     import-tree.url = "github:denful/import-tree";
     microvm-github-runners = {
-      url = "github:OSSystems/microvm-github-runners";
+      url = "github:arntanguy/microvm-github-runners?ref=fix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";

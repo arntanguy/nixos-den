@@ -158,15 +158,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1793728377,
-        "narHash": "sha256-7iNGch0qDYCUEsiXGB0Vv7e0S3557mWlvX2zSw2qKiw=",
-        "owner": "OSSystems",
+        "lastModified": 1796231802,
+        "narHash": "sha256-j0+A8mOxbiSn92eyVl0JucY8YpG34booc2uU3rPqiv0=",
+        "owner": "arntanguy",
         "repo": "microvm-github-runners",
-        "rev": "d690e7346c1a995d021494e4680f079f99a33c3f",
+        "rev": "c114c1b181933e33f366068feb76239b4d1bdfcc",
         "type": "github"
       },
       "original": {
-        "owner": "OSSystems",
+        "owner": "arntanguy",
+        "ref": "fix",
         "repo": "microvm-github-runners",
         "type": "github"
       }
