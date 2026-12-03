@@ -13,7 +13,12 @@
     ];
 
     nixos =
-      { config, ... }:
+      {
+        config,
+        host,
+        lib,
+        ...
+      }:
       {
         nix = {
           # makes nix run nixpkgs#... use the same nixpkgs as the system by default
@@ -42,6 +47,28 @@
             fallback = true
           '';
         };
+
+        # Create a /etc/nix/netrc file with a github token to access private repositories
+        # from within nix sandbox
+        sops = lib.mkIf (host.enableSecrets or false) {
+          secrets = {
+            "data/attic/mc-rtc-nix-private" = {
+              sopsFile = ./secrets.yaml;
+            };
+          };
+          # XXX: will this work if another module tries to override it?
+          templates.netrc = {
+            content = ''
+              machine attic.arntanguy.fr
+                  login mc-rtc-nix-private
+                  password ${config.sops.placeholder."data/attic/mc-rtc-nix-private"}
+            '';
+            mode = "0400";
+            path = "/etc/nix/netrc";
+          };
+        };
+        # allow sandboxed builds access to private repositories
+        nix.settings.netrc-file = lib.mkIf (host.enableSecrets or false) "/etc/nix/netrc";
       };
 
     homeManager =
