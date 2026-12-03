@@ -15,6 +15,7 @@
           nautilus
           gnome-online-accounts
           gnome-online-accounts-gtk
+          totem # mostly for totem-video-thumbnailer for nautilus
         ];
         services.gnome.gnome-online-accounts.enable = true;
         services.gvfs.enable = true;

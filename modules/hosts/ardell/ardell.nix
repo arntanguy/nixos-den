@@ -2,9 +2,13 @@
   # host aspect
   den.aspects.ardell = {
     includes = with den.aspects; [
-      terminal-tools-base
+      den.aspects.common # nix settings, openssh, init user passwords
+      den.aspects.nvidia
+      den.aspects.terminal-tools-base
+      den.aspects.laptop
       # LIRMM
-      lirmm.teams.idh
+      den.aspects.lirmm.common
+      den.aspects.lirmm.teams.idh
     ];
 
     # XXX: freeform
@@ -16,13 +20,6 @@
     nixos =
       { host, pkgs, ... }:
       {
-        # _ = builtins.trace "isVM" host.isVM;
-
-        virtualisation.vmVariant = builtins.trace "vmVariant evaluated as we are running in a vm" {
-          # following configuration is added only when building VM with build-vm
-          # users.users.root.initialPassword = "root";
-        };
-
         imports = [
           ./_hardware-configuration.nix
         ];
@@ -46,15 +43,6 @@
           kernelPackages = pkgs.linuxPackages;
           supportedFilesystems = [ "ntfs" ];
         };
-
-        environment.systemPackages = [ pkgs.hello ];
-      };
-
-    # host provides default home environment for its users
-    provides.to-users.homeManager =
-      { pkgs, ... }:
-      {
-        home.packages = [ pkgs.vim ];
       };
   };
 }

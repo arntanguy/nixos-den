@@ -17,14 +17,16 @@
 
   # ardell host
   den.hosts.x86_64-linux.ardell = {
-    description = "Dell Precision 7569 / LIRMM / IDH";
+    description = "Dell Precision 7569 / LIRMM / IDH - Arnaud's main laptop";
     users.arnaud = { };
     users.guest = { };
 
-    # XXX: freeform, better format
+    # XXX: freeform
     ipSuffix = "42";
-    # ethernetInterface = "enp7s0";
-    ethernetInterface = "eth0";
+    # XXX: support multiple interfaces
+    ethernetInterface = "enp0s31f6";
+    # FIXME: override default mac address with a recognized one - yhadj
+    macAddress = "34:5a:60:9f:e4:97";
   };
 
   # panda control host
@@ -42,7 +44,7 @@
 
   # huiting13 host
   den.hosts.x86_64-linux.huiting13 = {
-    description = "Dell XPS-13-9370 / LIRMM / IDH";
+    description = "Dell XPS-13-9370 / LIRMM / IDH - Arnaud's secondary laptop";
     users.arnaud = { };
     users.guest = { };
 

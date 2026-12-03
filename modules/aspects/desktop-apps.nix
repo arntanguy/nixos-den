@@ -5,14 +5,20 @@
       den.aspects.nautilus
     ];
 
+    nixos = { pkgs, ... }: {
+      environment.systemPackages = with pkgs; [
+        blender
+        meshlab
+        vlc
+        # 3D printing
+        prusa-slicer
+      ];
+    };
+
     homeManager =
-      { pkgs, ... }:
+      { ... }:
       {
         programs.firefox.enable = true;
-
-        home.packages = with pkgs; [
-          eog
-        ];
       };
   };
 }

@@ -1,6 +1,7 @@
 { den, ... }:
 {
   den.aspects.nvidia = {
+    description = "Enable NVIDIA drivers (without prime offloading)";
     includes = [
       (den.batteries.unfree [
         "nvidia-x11"
@@ -52,6 +53,15 @@
 
           # Optionally, you may need to select the appropriate driver version for your specific GPU.
           # package = config.boot.kernelPackages.nvidiaPackages.stable;
+
+          # Optional: for offloading we would need something like
+          # prime = {
+          #   offload.enable = true;
+          #   offload.enableOffloadCmd = true;
+          #   # Keep bus IDs only if needed by your setup, or remove offload block
+          #   intelBusId = "PCI:0:2:0";
+          #   nvidiaBusId = "PCI:1:0:0";
+          # };
         };
       };
   };
