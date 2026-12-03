@@ -31,7 +31,7 @@
       ]);
 
     nixos =
-      { user, ... }:
+      { user, pkgs, ... }:
       {
         users.users.${user.name} = {
           extraGroups = [
@@ -42,6 +42,9 @@
             "input"
           ];
         };
+        environment.systemPackages = with pkgs; [
+          darktable
+        ];
       };
 
     homeManager =
