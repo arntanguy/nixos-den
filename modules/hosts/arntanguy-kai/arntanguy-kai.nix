@@ -8,11 +8,23 @@
       # LIRMM
       # den.aspects.lirmm.common
       # den.aspects.lirmm.teams.idh
+      den.aspects.arntanguy-kai.authorized-yubikey
+
+      # Web Apps
+      den.aspects.web-apps.immich
+      den.aspects.arntanguy-kai.web-apps.arntanguy-fr
     ];
 
     # host NixOS configuration
     nixos =
-      { host, pkgs, ... }:
+      {
+        host,
+        lib,
+        pkgs,
+        ...
+      }:
+      assert lib.assertMsg (lib.hasAttr "email" host)
+        "arntanguy-kai: host ${host.hostName} must have a 'email' attribute";
       {
         imports = [
           inputs.disko.nixosModules.default
@@ -34,6 +46,9 @@
         };
 
         boot.swraid.enable = true;
+        boot.swraid.mdadmConf = ''
+          MAILADDR=${host.email}
+        '';
 
         environment.systemPackages = [ pkgs.hello ];
       };

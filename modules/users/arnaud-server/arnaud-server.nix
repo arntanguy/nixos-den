@@ -2,21 +2,18 @@
 {
   # user aspect
   den.aspects.arnaud-server = { host, ... }: {
-    includes =
-      with den.batteries;
-      [
-        define-user
-        primary-user # admin with sudo rights, adds to wheel and networkmanager groups
-        hostname
-      ]
-      ++ (with den.aspects; [
-        # user specific aspects
-        arnaud.nvim
-        arnaud.fish
-        # arnaud.git
-        # arnaud.sops
-        # arnaud.syncthing
-      ]);
+    includes = [
+      den.batteries.define-user
+      den.batteries.primary-user # admin with sudo rights, adds to wheel and networkmanager groups
+      den.batteries.hostname
+      den.aspects.trusted-user
+      # user specific aspects
+      den.aspects.arnaud.nvim
+      den.aspects.arnaud.fish
+      # den.aspect.arnaud.git
+      # den.aspect.arnaud.sops
+      # den.aspect.arnaud.syncthing
+    ];
 
     nixos =
       { user, ... }:

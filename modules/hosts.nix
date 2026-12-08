@@ -78,6 +78,12 @@
     users.arnaud-server = { };
     ethernetInterface = "eno1";
 
+    ## Freeform
+
+    # Email to which the host should push status emails
+    email = "arn.tanguy+arntanguy-kai@gmail.com";
+    public-uri = "arntanguy.fr";
+
     # XXX: must be set to false for nixos-anywhere
     # then copy the user's age keys to ~/.config/sops/age/keys.txt
     # then put to true
