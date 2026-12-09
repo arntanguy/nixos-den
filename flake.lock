@@ -1,26 +1,5 @@
 {
   "nodes": {
-    "arntanguy-fr": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796750920,
-        "narHash": "sha256-lRuzEYOUDd7rcqD1BwpBJHWPcmto0l0T5+TzX6d28TY=",
-        "owner": "arntanguy",
-        "repo": "blog-nextjs",
-        "rev": "16d7f754895da39b4fbba60d6e0d3d94148db254",
-        "type": "github"
-      },
-      "original": {
-        "owner": "arntanguy",
-        "ref": "deploy-nixos",
-        "repo": "blog-nextjs",
-        "type": "github"
-      }
-    },
     "den": {
       "locked": {
         "lastModified": 1796748275,
@@ -196,7 +175,6 @@
     },
     "root": {
       "inputs": {
-        "arntanguy-fr": "arntanguy-fr",
         "den": "den",
         "disko": "disko",
         "flake-file": "flake-file",

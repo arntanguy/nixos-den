@@ -4,10 +4,6 @@
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
-    arntanguy-fr = {
-      url = "github:arntanguy/blog-nextjs?ref=deploy-nixos";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     den.url = "github:denful/den";
     disko = {
       url = "github:nix-community/disko";

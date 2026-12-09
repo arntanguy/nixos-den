@@ -12,7 +12,7 @@
 
       # Web Apps
       den.aspects.web-apps.immich
-      den.aspects.arntanguy-kai.web-apps.arntanguy-fr
+      den.aspects.arntanguy-kai.web-apps.arntanguy-fr-docker
     ];
 
     # host NixOS configuration
@@ -51,6 +51,7 @@
         '';
 
         environment.systemPackages = [ pkgs.hello ];
+        time.timeZone = "Europe/Paris";
       };
   };
 }

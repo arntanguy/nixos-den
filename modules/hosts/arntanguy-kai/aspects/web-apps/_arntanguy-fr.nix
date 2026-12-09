@@ -1,3 +1,10 @@
+#
+# Natively deploy the blog-nextjs website
+#
+# This works, but requires the whole repository to be pulled as input
+#
+# This is too heavy (several Gb). Thus we use arntanguy-fr-docker.nix to pull a docker image server-side instead
+#
 { inputs, ... }:
 {
   flake-file.inputs = {
