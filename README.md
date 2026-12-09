@@ -95,7 +95,17 @@ If your user needs to use secrets to configure services, this can be handled usi
 - If you disabled the `sops` secrets to install with `nixos-anywhere`, it is now time to re-enable them. Set `den.hosts.x86_64-linux.<hostname>.enableSecrets = true;`.
 - Update the destination machine with:
   ```
-  nixos-rebuild switch --flake .#huiting13 --target-host root@<IP-ADDRESS-OR-HOSTNAME> --use-remote-sudo
+  nixos-rebuild switch --flake .#huiting13 
+    --target-host <user>@<IP-ADDRESS-OR-HOSTNAME>
+    --elevate=sudo --ask-elevate-password
+  ```
+  Note: the user must be in `trusted-users` here.
+- Or to build on the remote host:
+  ```
+  nixos-rebuild switch --flake .#huiting13 
+    --target-host <user>@<IP-ADDRESS-OR-HOSTNAME>
+    --build-host <user>@<IP-ADDRESS-OR-HOSTNAME> \
+    --elevate=sudo --ask-elevate-password
   ```
 
 ## Add a new flake input

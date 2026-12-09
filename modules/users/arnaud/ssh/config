@@ -42,3 +42,24 @@ Host ardell.lirmm.fr
   IdentityFile ~/.ssh/yubikey.pub
   ForwardAgent yes
 
+Host huiting13.local 
+  Hostname huiting13.local
+  User arnaud
+  IdentityFile ~/.ssh/yubikey.pub
+  ForwardAgent yes
+
+
+Host ar-xmg-rob.lirmm.fr
+  Hostname 193.49.106.80 
+  User arnaud
+  ProxyJump jumpbox
+  IdentityFile ~/.ssh/yubikey.pub
+  ForwardAgent yes
+  RemoteForward /home/arnaud/.gnupg-remote/S.gpg-agent /run/user/1000/gnupg/S.gpg-agent.extra
+
+Host arntanguy-kai
+  User arnaud-server
+  IdentitiesOnly yes
+  IdentityFile ~/.ssh/yubikey.pub
+  Hostname 51.77.152.8
+  ForwardAgent yes
