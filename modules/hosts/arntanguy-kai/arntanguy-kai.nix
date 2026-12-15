@@ -13,6 +13,7 @@
       # Web Apps
       den.aspects.web-apps.immich
       den.aspects.arntanguy-kai.web-apps.arntanguy-fr-docker
+      den.aspects.arntanguy-kai.web-apps.wanderer
     ];
 
     # host NixOS configuration
