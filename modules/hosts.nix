@@ -89,7 +89,7 @@
     # then put to true
     # then run nixos-rebuild switch
     # enableSecrets = true;
-    enableSecrets = false;
+    enableSecrets = true;
   };
 
   # define an standalone home-manager for tux
