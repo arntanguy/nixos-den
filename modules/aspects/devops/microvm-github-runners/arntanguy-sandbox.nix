@@ -55,6 +55,10 @@
           guestModules = [
             ({ pkgs, ... }: {
               microvm-github-runner.packages = with pkgs; [
+                git
+                git-lfs
+                openssh
+                nodejs_24
                 gcc
                 gnumake
                 jq
