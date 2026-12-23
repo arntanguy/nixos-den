@@ -14,7 +14,7 @@
         sops = lib.mkIf (host.enableSecrets or false) {
           secrets = {
             "data/networking/wifi/EDUROAM" = {
-              sopsFile = ./wifi-secrets.yaml;
+              sopsFile = ./secrets.yaml;
             };
           };
         };

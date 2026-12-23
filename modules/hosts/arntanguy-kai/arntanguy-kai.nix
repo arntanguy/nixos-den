@@ -14,6 +14,7 @@
       den.aspects.web-apps.immich
       den.aspects.arntanguy-kai.web-apps.arntanguy-fr-docker
       den.aspects.arntanguy-kai.web-apps.wanderer
+      den.aspects.arntanguy-kai.web-apps.vaultwarden
     ];
 
     # host NixOS configuration

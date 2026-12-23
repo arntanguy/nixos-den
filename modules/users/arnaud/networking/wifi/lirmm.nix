@@ -15,7 +15,7 @@
           # User-level secrets managed entirely within Home Manager
           secrets = {
             "data/networking/wifi/LIRMM" = {
-              sopsFile = ./wifi-secrets.yaml;
+              sopsFile = ./secrets.yaml;
             };
           };
         };

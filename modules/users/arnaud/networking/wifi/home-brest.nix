@@ -16,7 +16,7 @@
         sops = lib.mkIf (host.enableSecrets or false) {
           secrets = {
             "data/networking/wifi/HOME_BREST" = {
-              sopsFile = ./wifi-secrets.yaml;
+              sopsFile = ./secrets.yaml;
             };
           };
         };
