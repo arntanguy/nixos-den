@@ -14,7 +14,7 @@
           # User-level secrets managed entirely within Home Manager
           secrets = {
             "data/networking/wifi/ARNAUD_ANDROID_AP" = {
-              sopsFile = ./wifi-secrets.yaml;
+              sopsFile = ./secrets.yaml;
             };
           };
         };
