@@ -51,6 +51,15 @@
               proxyPass = "http://127.0.0.1:3000";
               proxyWebsockets = true;
             };
+            # Ensure that static files are served correctly
+            locations."/static" = {
+              proxyPass = "http://127.0.0.1:3000/static";
+              proxyWebsockets = true;
+            };
+            locations."/_next" = {
+              proxyPass = "http://127.0.0.1:3000/_next";
+              proxyWebsockets = true;
+            };
           };
         };
 
