@@ -44,7 +44,7 @@
           enable = true;
           recommendedProxySettings = true;
           recommendedTlsSettings = true;
-          virtualHosts."blog-kai.${host.public-uri}" = {
+          virtualHosts."${host.public-uri}" = {
             enableACME = true;
             forceSSL = true;
             locations."/" = {
